@@ -34,14 +34,18 @@
         letter-spacing: 0.01em;
       }
 
-      main {
+      .page {
         min-height: 100%;
-        display: grid;
-        place-items: center;
-        padding: 8vh 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(48px, 8vh, 96px) 24px;
+        gap: 28px;
       }
 
-      .wrap {
+      .header,
+      .content {
         width: 100%;
         max-width: 960px;
         text-align: center;
@@ -54,12 +58,45 @@
         line-height: 1.02;
       }
 
+      .content {
+        display: block;
+      }
+
       p {
         margin: 18px 0 0;
         color: var(--muted);
         font-weight: 500;
         font-size: clamp(16px, 2.2vw, 20px);
         line-height: 1.45;
+      }
+
+      .tagline {
+        margin-top: 16px;
+        color: var(--fg);
+        font-weight: 500;
+        font-size: clamp(18px, 2.6vw, 24px);
+        letter-spacing: 0.06em;
+      }
+
+      .contact {
+        margin-top: 26px;
+        font-size: clamp(14px, 2vw, 16px);
+      }
+
+      a {
+        color: var(--fg);
+        text-underline-offset: 0.18em;
+        text-decoration-thickness: 1px;
+      }
+
+      a:hover {
+        opacity: 0.9;
+      }
+
+      a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+        border-radius: 6px;
       }
 
       @media (prefers-color-scheme: light) {
@@ -72,11 +109,19 @@
     </style>
   </head>
   <body>
-    <main>
-      <div class="wrap">
-        <h1>st.francents</h1>
-        <p>Coming Soon</p>
-      </div>
-    </main>
+    <div class="page">
+      <header class="header">
+        <h1>st.fran¢ents</h1>
+      </header>
+
+      <main class="content">
+        <div>
+          <p class="contact">
+            Contact us at
+            <a href="mailto:info@stfrancents.com">info@stfrancents.com</a>
+          </p>
+        </div>
+      </main>
+    </div>
   </body>
 </html>
